@@ -403,7 +403,6 @@ func (cfg *apiConfig) HandleUpdateData(w http.ResponseWriter, r *http.Request) {
 
 func (cfg *apiConfig) HandleNewData(w http.ResponseWriter, r *http.Request) {
 	token, err := auth.GetBearerToken(r.Header)
-	log.Println("token recieved:", token)
 	if err != nil {
 		w.WriteHeader(http.StatusBadRequest)
 		log.Println("Failed to fetch bearer token:", err)
