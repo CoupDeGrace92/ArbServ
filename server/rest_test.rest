@@ -1,0 +1,74 @@
+######
+DELETE http://localhost:8080/admin/reset/users
+
+######
+DELETE http://localhost:8080/admin/reset/data
+
+######
+POST http://localhost:8080/api/register
+Content-Type: application/json
+
+{
+    "username": "TestUser1",
+    "password": "Testing"
+}
+
+#####
+# @name login
+POST http://localhost:8080/api/login
+Content-Type: application/json
+
+{
+    "username": "TestUser1",
+    "password": "Testing"
+}
+
+#####
+@JWT = {{login.response.body.$.token}}
+
+######
+# @name req1
+POST http://localhost:8080/api/data/new
+Content-Type: application/json
+Authorization: Bearer {{JWT}}
+
+{
+    "username": "TestUser1",
+    "dat": "Somerandom test datain the body of this json"
+}
+#####
+@datid1 = {{req1.response.body.$.datid}}
+
+#####
+# @name req2
+POST http://localhost:8080/api/data/new
+Content-Type: application/json
+Authorization: Bearer {{JWT}}
+
+{
+    "username": "TestUser1",
+    "dat": "A different data entry"
+}
+
+######
+@datid2 = {{req2.response.body.$.datid}}
+
+######
+# @name dataentries
+GET http://localhost:8080/api/user_data/TestUser1
+Content-Type: application/json
+Authorization: Bearer {{JWT}}
+
+{
+    "username": "TestUser1"
+}
+
+#######
+POST http://localhost:8080/api/data/{{datid1}}
+Content-Type: application/json
+Authorization: Bearer {{JWT}}
+
+{
+    "username": "TestUser1",
+    "dat": "UPDATED DATA BECAUSE I MADE A MISTAKE AHHHHHHH"
+}
